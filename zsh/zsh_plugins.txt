@@ -36,8 +36,6 @@
 # 
 
 
-jeffreytse/zsh-vi-mode
-
 # Bash plugins may also work
 rupa/z
 
@@ -88,6 +86,9 @@ belak/zsh-utils path:editor
 belak/zsh-utils path:history
 belak/zsh-utils path:prompt
 belak/zsh-utils path:utility
+
+# vi mode: must load after belak/zsh-utils editor, whose `bindkey -d` deletes all keymaps
+jeffreytse/zsh-vi-mode
 
 # popular fish-like plugins
 mattmc3/zfunctions
