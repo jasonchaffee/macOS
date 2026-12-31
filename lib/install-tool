@@ -54,8 +54,6 @@ case $type in
     mise)
         if command -v mise >/dev/null 2>&1; then
             echo -e "${CYAN}Installing mise tool:${NC} ${BOLD}${package}@${version}${NC}"
-            # Ensure plugin is installed first
-            mise plugins install $package 2>/dev/null || true
             # A comma-separated version list installs each; the first is the default
             versions=(${(s:,:)version})
             mise use -g ${package}@${^versions}

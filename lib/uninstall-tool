@@ -55,7 +55,10 @@ case $type in
             echo -e "${YELLOW}Uninstalling mise tool:${NC} ${BOLD}$package${NC}"
             mise unuse -g $package
             mise uninstall --all --yes $package
-            exit $?
+            status_code=$?
+            # A leftover plugin would override the default backend of mise
+            mise plugins uninstall $package 2>/dev/null
+            exit $status_code
         fi
         ;;
     npm)

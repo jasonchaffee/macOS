@@ -47,3 +47,13 @@ teardown() {
 @test "tools.conf takes bun from mise only" {
     ! grep -q '^brew:oven-sh/bun/bun' "${PROJECT_DIR}/tools.conf"
 }
+
+@test "install-tool installs no mise plugin" {
+    "${LIB_DIR}/install-tool" "mise:gradle"
+    ! grep -q "^plugins " "$MISE_LOG"
+}
+
+@test "uninstall-tool unuses, uninstalls, then removes a leftover plugin" {
+    "${LIB_DIR}/uninstall-tool" "mise:gradle"
+    [[ "$(cat "$MISE_LOG")" == $'unuse -g gradle\nuninstall --all --yes gradle\nplugins uninstall gradle' ]]
+}
