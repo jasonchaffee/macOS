@@ -50,6 +50,8 @@ case $type in
         ;;
     mise)
         if command -v mise >/dev/null 2>&1; then
+            # Options such as [extras=...] only apply at install time
+            package=${package%%\[*}
             echo -e "${YELLOW}Uninstalling mise tool:${NC} ${BOLD}$package${NC}"
             mise unuse -g $package
             mise uninstall --all --yes $package

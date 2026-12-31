@@ -36,7 +36,7 @@ Add tools to `tools.conf`:
 ```bash
 brew:toolname          # Homebrew formula
 brew-cask:appname      # Homebrew cask (GUI apps)
-mise:runtime@version   # Mise-managed tool
+mise:runtime@version   # Mise-managed tool; "26,24" installs both, first is default
 npm:package            # NPM global package
 mas:123456789          # Mac App Store app (use app ID)
 vscode:publisher.ext   # VS Code extension
